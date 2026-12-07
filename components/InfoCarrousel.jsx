@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { useImageCarousel } from "@/hooks/useImageCarousel";
 
 export default function InfoCarrousel({
   sections,
@@ -21,6 +22,9 @@ export default function InfoCarrousel({
   const isFrameTwo = section?.marco === 2;
   const isVertical = section?.layout === "vertical";
   const isPanelVisible = isVisible && !isFrameExiting;
+
+  const imagenesToShow = section?.imagenes_marco || (section?.imagen_marco ? [section.imagen_marco] : []);
+  const { displayImage } = useImageCarousel(imagenesToShow, isPanelVisible);
 
   const navigateTo = (index) => {
     const nextIndex = Math.max(0, Math.min(index, sections.length - 1));
@@ -106,14 +110,15 @@ export default function InfoCarrousel({
           ) : (
             <>
               <div className="relative w-full md:w-1/3 flex justify-center">
-                {section.imagen_marco && (
+                {displayImage && (
                   <div className="w-[220px] h-[220px] sm:w-[260px] sm:h-[260px] md:w-[280px] md:h-[280px] lg:w-[320px] lg:h-[320px] overflow-hidden rounded-lg shadow-2xl">
                     <Image
                       width={400}
                       height={400}
                       className="w-full h-full object-cover"
-                      src={section.imagen_marco}
+                      src={displayImage}
                       alt={section.titulo || "Imagen de información"}
+                      key={displayImage}
                     />
                   </div>
                 )}

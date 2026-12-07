@@ -4,18 +4,8 @@ import Image from "next/image";
 
 const productInfoSections = [
   {
-    id: "womex",
-    imagen_marco: "/brand_1.png",
-    imgen_logo: "",
-    titulo: "WOMEX",
-    texto:
-      "Gestione su negocio de comercio nacional/internacional. WOMEX consolida toda la información desde su acuerdo (contrato), pasando por el transporte, estadías, pagos y otros. Sea notificado en tiempo real de información crítica para su negocio.",
-    subtexto:
-      "Experimente la reportabilidad en tiempo real y ahorre decidiendo mejor respecto a sus clientes y productos críticos.",
-  },
-  {
     id: "sg-metroruma",
-    imagen_marco: "/brand_2.png",
+    imagenes_marco: ["/brands/brand_2.png"],
     imgen_logo: "",
     titulo: "SG MetroRuma",
     texto:
@@ -24,13 +14,68 @@ const productInfoSections = [
   },
   {
     id: "partysuite",
-    imagen_marco: "/brand_4.png",
+    imagenes_marco: ["/brands/brand_2_1.png", "/brands/brand_2_2.png", "/brands/brand_2_3.png",
+      "/brands/brand_2_4.png", "/brands/brand_2_5.png", "/brands/brand_2_6.png",
+      "/brands/brand_2_7.png", "/brands/brand_2_8.png"
+    ],
     imgen_logo: "",
     titulo: "PartySuite",
     texto:
       "Gestione todo respecto a sus listas de invitados. En puerta, y con su rut u otro documento, revisa la asistencia de forma rápida, pudiendo chequear además, que tan efectivo es tu equipo en sus inscripciones.",
     subtexto: "Con ésto, las listas ordenadas, registradas y claras.",
   },
+  {
+    id: "WEB-dev",
+    imagenes_marco: ["/brands/brand_3_1.png", "/brands/brand_3_2.png", "/brands/brand_3_3.png",
+      "/brands/brand_3_6.png", "/brands/brand_3_7.png", "/brands/brand_3_8.png"
+    ],
+    imgen_logo: "",
+    titulo: "WEB corporativos",
+    texto:
+      "Su acceso o vitrina desde la WEB la gestionamos y concretamos.",
+    subtexto: "Acceda de forma eficiente y con estilo a su sitio corporativo. Permita que sus clientes lo encuentren.",
+  },
+  {
+    id: "mathi-app",
+    imagenes_marco: ["/brands/brand_4_1.png", "/brands/brand_4_2.png"],
+    imgen_logo: "",
+    titulo: "Mathi-App",
+    texto:
+      "Aprende matemáticas de forma interactiva y dinámica.",
+    subtexto: "La educación matemática para todos.",
+  },
+  {
+    id: "actionium",
+    imagenes_marco: ["/brands/brand_5_1.png", "/brands/brand_5_2.png", "/brands/brand_5_3.png",
+      "/brands/brand_5_4.png"
+    ],
+    imgen_logo: "",
+    titulo: "Actionium",
+    texto:
+      "Gestiona tu cartera del futuro con herramientas de inversión y análisis inteligente. Actionium te proporciona insights en tiempo real para tomar decisiones financieras informadas.",
+    subtexto: "Gestiona tu negocio del futuro.",
+  },
+  {
+    id: "hardinero",
+    imagenes_marco: ["/brands/brand_7_1.png", "/brands/brand_7_2.png", "/brands/brand_7_3.png",
+      "/brands/brand_7_4.png", "/brands/brand_7_5.png", "/brands/brand_7_6.png"
+    ],
+    imgen_logo: "",
+    titulo: "Hardinero",
+    texto:
+      "Domótica avanzada para cultivos inteligentes. Hardinero automatiza el control de temperatura, humedad, riego y nutrientes para optimizar la producción agrícola.",
+    subtexto: "Agricultura inteligente y sostenible con tecnología IoT.",
+  },
+  {
+    id: "womex",
+    imagenes_marco: ["/brands/brand_1.png"],
+    imgen_logo: "",
+    titulo: "WOMEX",
+    texto:
+      "Gestione su negocio de comercio nacional/internacional. WOMEX consolida toda la información desde su acuerdo (contrato), pasando por el transporte, estadías, pagos y otros. Sea notificado en tiempo real de información crítica para su negocio.",
+    subtexto:
+      "Experimente la reportabilidad en tiempo real y ahorre decidiendo mejor respecto a sus clientes y productos críticos.",
+  }
 ];
 
 const quickPromptInfoSections = [
