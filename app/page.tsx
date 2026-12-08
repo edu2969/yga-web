@@ -72,7 +72,7 @@ const productInfoSections = [
     imgen_logo: "",
     titulo: "WOMEX",
     texto:
-      "Gestione su negocio de comercio nacional/internacional. WOMEX consolida toda la información desde su acuerdo (contrato), pasando por el transporte, estadías, pagos y otros. Sea notificado en tiempo real de información crítica para su negocio.",
+      "Gestione su negocio de comercio nacional/internacional. Consolide toda la información de entre las partes.",
     subtexto:
       "Experimente la reportabilidad en tiempo real y ahorre decidiendo mejor respecto a sus clientes y productos críticos.",
   }

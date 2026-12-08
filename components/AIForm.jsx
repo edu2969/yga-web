@@ -9,6 +9,7 @@ export default function AIForm({
   isReady,
   onSubmit,
   onQuickPromptSelected,
+  onContact,
 }) {
   const methods = useForm();
   const formRef = useRef(null);
@@ -57,6 +58,7 @@ export default function AIForm({
                     error={error}
                     setError={setError}
                     onQuickPromptSelected={onQuickPromptSelected}
+                    onContact={onContact}
                   />
                 </div>
               </div>

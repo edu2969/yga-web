@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import AIForm from "./AIForm";
 import InfoCarrousel from "./InfoCarrousel";
+import ContactDialog from "./ContactDialog";
+import CookieConsent from "./CookieConsent";
 
 export function getCarouselBackgroundPosition(index, sectionCount) {
   if (sectionCount <= 1) return 50;
@@ -20,6 +22,7 @@ export default function AIPanel({
   const [isInfoVisible, setIsInfoVisible] = useState(false);
   const [quickPromptSelected, setQuickPromptSelected] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isContactOpen, setIsContactOpen] = useState(false);
   const quickPromptSelectedRef = useRef(false);
 
   useEffect(() => {
@@ -108,6 +111,7 @@ export default function AIPanel({
         isActive={!isInfoVisible}
         isReady={isReady}
         onSubmit={handleSubmit}
+        onContact={() => setIsContactOpen(true)}
         onQuickPromptSelected={() => {
           quickPromptSelectedRef.current = true;
         }}
@@ -119,7 +123,10 @@ export default function AIPanel({
         activeIndex={activeIndex}
         onHome={handleHome}
         onActiveIndexChange={setActiveIndex}
+        onContact={() => setIsContactOpen(true)}
       />
+      {isContactOpen && <ContactDialog onClose={() => setIsContactOpen(false)} />}
+      <CookieConsent />
     </main>
   );
 }

@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 
-export default function MatrixPrompt({ error, setError, onQuickPromptSelected }) {
+export default function MatrixPrompt({ error, setError, onQuickPromptSelected, onContact }) {
   const [lines, setLines] = useState([{ type: "user", text: "> ", editable: true }]); // Inicia con línea editable con espacio
   const [processing, setProcessing] = useState(false);
   const maxLines = 8; // Máximo de líneas visibles
@@ -53,6 +53,8 @@ export default function MatrixPrompt({ error, setError, onQuickPromptSelected })
 
   useEffect(() => {
     const focusPromptOnKey = (event) => {
+      if (document.querySelector("dialog[open]") || event.target.closest?.("button, a, input, textarea, select")) return;
+
       if (isTypingPresetRef.current) {
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -217,7 +219,7 @@ export default function MatrixPrompt({ error, setError, onQuickPromptSelected })
             type="button"
             className="rounded border border-cyan-400/70 bg-slate-950/80 px-3 py-1.5 font-michroma text-xs text-cyan-100 transition-colors hover:bg-cyan-950/80 disabled:cursor-wait disabled:opacity-60 sm:text-sm"
             disabled={processing || isTypingPreset}
-            onClick={() => typePreset(prompt)}
+            onClick={() => label === "Contacto" ? onContact() : typePreset(prompt)}
           >
             {label}
           </button>

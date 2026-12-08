@@ -11,6 +11,7 @@ export default function InfoCarrousel({
   activeIndex,
   onHome,
   onActiveIndexChange,
+  onContact,
 }) {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
@@ -239,7 +240,7 @@ export default function InfoCarrousel({
           }`}
         >
           <div className="button-container">
-            <button className="btn-primary btn-cotizar text-sm sm:text-base md:text-lg lg:text-xl px-4 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4">
+            <button type="button" onClick={onContact} className="btn-primary btn-cotizar text-sm sm:text-base md:text-lg lg:text-xl px-4 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4">
               COTIZAR
             </button>
           </div>
