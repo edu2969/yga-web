@@ -71,7 +71,7 @@ export default function ContactDialog({ onClose }: { onClose: () => void }) {
             <label>Email<input name="email" type="email" autoComplete="email" required maxLength={254} disabled={sending} /></label>
             <label>Mensaje<textarea name="texto" required maxLength={5000} rows={4} disabled={sending} /></label>
             <button type="submit" className="dialog-primary contact-submit" disabled={sending}>
-              <span role="status" className="contact-submit-status">
+              <span aria-live="polite" className="contact-submit-status">
                 {sending && <span className="contact-spinner" aria-hidden="true" />}
                 {sending ? "Enviando..." : "Enviar mensaje"}
               </span>
